@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090812" />
+  <meta name="description" content="OWNCASTFLOW — your stream, your flow." />
+  <title>OWNCASTFLOW — Streaming Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="OWNCASTFLOW home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>OWNCAST<span class="brand-light">FLOW</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-page="streams"><span class="nav-icon">◉</span> My streams <span class="nav-count" id="stream-count">2</span></button>
+        <button class="nav-item" data-page="library"><span class="nav-icon">▤</span> Video library</button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span> Analytics</button>
+      </nav>
+      <div class="workspace-label tools-label">WORKSPACE TOOLS</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="destinations"><span class="nav-icon">◎</span> Destinations</button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-orb">✦</div>
+          <strong>Make your flow bigger</strong>
+          <p>Explore what you can do with OWNCASTFLOW.</p>
+          <button class="upgrade-button" data-page="plans">Explore plans <span>↗</span></button>
+        </div>
+        <div class="profile-row"><div class="avatar">OF</div><div class="profile-copy"><strong>Creator workspace</strong><span>Free prototype</span></div><button class="dots" aria-label="Profile menu">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-page">Overview</strong></div>
+        <div class="top-actions"><span class="status-pill"><i></i> All systems normal</span><button class="icon-button" aria-label="Notifications">♧<b></b></button><div class="top-avatar">OF</div></div>
+      </header>
+
+      <section class="page active-page" id="page-overview">
+        <div class="welcome-row"><div><div class="eyebrow">FRIDAY, YOUR CREATOR CONTROL CENTER</div><h1>Good evening, creator <span class="wave">✦</span></h1><p class="muted">Here's what's happening with your streams today.</p></div><button class="primary-button" id="new-stream-btn"><span>＋</span> Create a stream</button></div>
+        <div class="notice"><span class="notice-icon">ⓘ</span><div><strong>Prototype mode is active</strong><p>This dashboard is a working front-end demo. Live broadcasting needs a secure streaming server and a YouTube connection.</p></div><button class="notice-close" aria-label="Dismiss notice" id="dismiss-notice">×</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Active streams</span><span class="stat-icon purple">◉</span></div><div class="stat-value" id="active-stat">1 <small>/ 3</small></div><div class="stat-foot"><span class="green-dot"></span> 1 stream running in demo</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Total viewers</span><span class="stat-icon blue">♧</span></div><div class="stat-value">1,284</div><div class="stat-foot positive">↗ 12.8% <span class="muted">vs. last week</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Hours streamed</span><span class="stat-icon pink">◷</span></div><div class="stat-value">186.5</div><div class="stat-foot positive">↗ 8.2% <span class="muted">vs. last week</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Videos in library</span><span class="stat-icon gold">▤</span></div><div class="stat-value" id="video-stat">08</div><div class="stat-foot"><span class="muted">Ready to organize</span></div></article>
+        </div>
+        <div class="section-heading"><div><h2>Your streams</h2><p class="muted">Monitor and manage your broadcasts.</p></div><button class="text-button" data-page="streams">View all streams <span>→</span></button></div>
+        <div class="stream-grid" id="overview-streams"></div>
+        <div class="bottom-grid">
+          <section class="panel activity-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p class="muted">A quick look at your workspace.</p></div><button class="dots">···</button></div><div class="activity-list" id="activity-list"><div class="activity-item"><span class="activity-symbol purple-bg">◉</span><div><strong>Night ambience stream started</strong><p>Demo stream · Just now</p></div><span class="activity-check">✓</span></div><div class="activity-item"><span class="activity-symbol blue-bg">▤</span><div><strong>Video library opened</strong><p>Workspace · Today</p></div></div><div class="activity-item"><span class="activity-symbol pink-bg">◎</span><div><strong>YouTube destination not connected</strong><p>Connect a destination to prepare a broadcast.</p></div></div></div></section>
+          <section class="panel quick-panel"><div class="panel-heading"><div><h2>Quick setup</h2><p class="muted">Get your workspace ready.</p></div><span class="progress-label">1 of 3</span></div><div class="progress-track"><span style="width:33%"></span></div><div class="setup-list"><div class="setup-item done"><span>✓</span><div><strong>Explore your dashboard</strong><p>You're already here.</p></div></div><div class="setup-item"><span>2</span><div><strong>Add videos to your library</strong><p>Organize content for future streams.</p></div><button data-page="library">Start →</button></div><div class="setup-item"><span>3</span><div><strong>Connect a destination</strong><p>Prepare your YouTube channel.</p></div><button data-page="destinations">Connect →</button></div></div></section>
+        </div>
+        <footer>© 2026 OWNCASTFLOW <span>Built for creators, made to flow.</span></footer>
+      </section>
+
+      <section class="page" id="page-streams"><div class="page-title-row"><div><div class="eyebrow">BROADCAST CONTROL</div><h1>My streams</h1><p class="muted">Create, organize and monitor your stream slots.</p></div><button class="primary-button" id="new-stream-btn-2">＋ Create a stream</button></div><div class="filter-row"><div class="tabs"><button class="tab active">All streams <span id="all-stream-count">3</span></button><button class="tab">Live <span>1</span></button><button class="tab">Offline <span>2</span></button></div><span class="muted small">Demo data · Not broadcasting</span></div><div class="stream-grid full-stream-grid" id="all-streams"></div></section>
+
+      <section class="page" id="page-library"><div class="page-title-row"><div><div class="eyebrow">CONTENT MANAGEMENT</div><h1>Video library</h1><p class="muted">Keep your media organized and ready for your next broadcast.</p></div><label class="primary-button upload-button">＋ Upload video<input type="file" id="video-upload" accept="video/*" multiple hidden></label></div><div class="library-toolbar"><div class="search-box">⌕ <input id="library-search" placeholder="Search your videos..." /></div><span class="muted small" id="library-total">8 videos</span></div><div class="video-grid" id="video-grid"></div></section>
+
+      <section class="page" id="page-analytics"><div class="page-title-row"><div><div class="eyebrow">PERFORMANCE</div><h1>Analytics</h1><p class="muted">Understand your channel performance at a glance.</p></div><span class="range-chip">Last 7 days⌄</span></div><div class="stats-grid analytics-stats"><article class="stat-card"><div class="stat-top"><span>Views</span><span class="stat-icon purple">◉</span></div><div class="stat-value">24.8K</div><div class="stat-foot positive">↗ 12.8% this week</div></article><article class="stat-card"><div class="stat-top"><span>Watch time</span><span class="stat-icon blue">◷</span></div><div class="stat-value">1,842h</div><div class="stat-foot positive">↗ 8.2% this week</div></article><article class="stat-card"><div class="stat-top"><span>Peak viewers</span><span class="stat-icon pink">♧</span></div><div class="stat-value">1,284</div><div class="stat-foot">Across demo streams</div></article></div><div class="panel chart-panel"><div class="panel-heading"><div><h2>Viewer activity</h2><p class="muted">Illustrative sample data</p></div><span class="chart-legend"><i></i> Viewers</span></div><div class="chart"><div class="chart-y"><span>1.5k</span><span>1.0k</span><span>500</span><span>0</span></div><svg viewBox="0 0 800 230" preserveAspectRatio="none" role="img" aria-label="Sample viewer activity chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9565ff" stop-opacity=".32"/><stop offset="1" stop-color="#9565ff" stop-opacity="0"/></linearGradient></defs><path d="M0 180 C55 165 60 145 115 154 S185 105 230 126 S300 90 345 112 S410 62 460 89 S520 105 575 69 S645 91 690 48 S755 57 800 25 L800 230 L0 230Z" fill="url(#area)"/><path d="M0 180 C55 165 60 145 115 154 S185 105 230 126 S300 90 345 112 S410 62 460 89 S520 105 575 69 S645 91 690 48 S755 57 800 25" fill="none" stroke="#a77aff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div><div class="chart-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></section>
+
+      <section class="page" id="page-destinations"><div class="page-title-row"><div><div class="eyebrow">CHANNEL CONNECTIONS</div><h1>Destinations</h1><p class="muted">Choose where your content will be broadcast.</p></div></div><div class="destination-card panel"><div class="destination-brand youtube-brand">▶</div><div class="destination-copy"><h2>YouTube Live</h2><p class="muted">Connect your YouTube channel to prepare livestreams.</p><span class="connection-status"><i></i> Not connected</span></div><button class="secondary-button" id="youtube-info">How to connect</button></div><div class="security-note"><span>🔒</span><div><strong>Keep your stream key private</strong><p>Never paste a YouTube stream key into this demo. A production version must send credentials only to a secure server and store them encrypted.</p></div></div><div class="panel setup-guide"><h2>Connection checklist</h2><ol><li>Enable live streaming on your YouTube channel.</li><li>Create or schedule a livestream in YouTube Studio.</li><li>Use a secure server-side integration to manage broadcast credentials.</li></ol><a href="https://support.google.com/youtube/answer/2907883" target="_blank" rel="noreferrer">Read YouTube's official live streaming guide ↗</a></div></section>
+
+      <section class="page" id="page-settings"><div class="page-title-row"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>Settings</h1><p class="muted">Manage your OWNCASTFLOW experience.</p></div></div><div class="settings-layout"><div class="settings-menu panel"><button class="selected">General</button><button>Workspace</button><button>Notifications</button><button>Security</button></div><div class="panel settings-content"><h2>General settings</h2><p class="muted">Personalize your creator workspace.</p><label class="field-label">Workspace name<input value="Creator workspace" id="workspace-name"></label><label class="field-label">Default timezone<select><option>Asia/Kolkata (IST)</option><option>UTC</option></select></label><div class="setting-toggle"><div><strong>Product updates</strong><p class="muted">Show tips and product announcements.</p></div><label class="switch"><input type="checkbox" checked><span></span></label></div><button class="primary-button" id="save-settings">Save changes</button><p class="save-message" id="save-message"></p></div></div></section>
+
+      <section class="page" id="page-plans"><div class="page-title-row"><div><div class="eyebrow">SIMPLE & CREATOR FRIENDLY</div><h1>Explore plans</h1><p class="muted">This prototype is free. No payment is collected.</p></div></div><div class="plan-grid"><article class="plan-card panel"><span class="plan-tag">CURRENT</span><h2>Starter</h2><div class="plan-price">₹0 <small>/ forever</small></div><p class="muted">Explore the OWNCASTFLOW interface.</p><ul><li>Dashboard preview</li><li>Local video library demo</li><li>Stream slot management demo</li><li>Sample analytics</li></ul><button class="secondary-button" disabled>Your current plan</button></article><article class="plan-card featured-plan"><span class="plan-tag">COMING LATER</span><h2>Creator</h2><div class="plan-price">— <small>/ month</small></div><p>For creators ready to scale.</p><ul><li>Secure cloud processing</li><li>Multiple broadcast destinations</li><li>Advanced analytics</li><li>Priority support</li></ul><button class="secondary-button" id="plan-interest">Register interest</button></article></div></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="stream-modal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div class="eyebrow">NEW BROADCAST</div><h2 id="modal-title">Create a stream</h2><p class="muted">Set up a stream slot in your workspace.</p><form id="stream-form"><label class="field-label">Stream name<input id="stream-name" required maxlength="48" placeholder="e.g. Lo-fi night vibes"></label><label class="field-label">Destination<select id="stream-destination"><option>YouTube Live (not connected)</option><option>Demo destination</option></select></label><label class="field-label">Content source<select id="stream-source"><option>Choose from video library</option><option>Playlist (coming soon)</option></select></label><div class="modal-note">This creates a demo stream slot only. It will not start a real broadcast.</div><div class="modal-actions"><button type="button" class="secondary-button" id="cancel-modal">Cancel</button><button class="primary-button" type="submit">Create stream</button></div></form></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
